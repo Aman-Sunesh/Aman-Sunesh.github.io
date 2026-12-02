@@ -1,0 +1,52 @@
+[
+  {
+    "date": "2026-12-01",
+    "name": "WZDrive",
+    "project": "wzdrive",
+    "announcement": "was accepted as a full paper at ACM/IEEE HRI 2027."
+  },
+  {
+    "date": "2026-11-12",
+    "name": "FrodoBots-27K",
+    "project": "frodobots",
+    "announcement": "was a spotlight at the CoRL 2026 SISREN Workshop after its October 28 acceptance.",
+    "source": "https://sisren-embodied-nav.github.io/#schedule",
+    "source_label": "Program"
+  },
+  {
+    "date": "2026-09-11",
+    "name": "Modeling Information Blackouts",
+    "project": "blackouts",
+    "announcement": "appeared on the AALTD poster program at ECML-PKDD 2026, following its July 15 acceptance.",
+    "source": "https://ecml-aaltd.github.io/aaltd2026/program.html",
+    "source_label": "Program"
+  },
+  {
+    "date": "2026-09-10",
+    "name": "RequestRouter",
+    "project": "requestrouter",
+    "announcement": "was presented online at the International Workshop on Low Carbon Computing (LOCO 2026).",
+    "source": "https://lancaster-university.github.io/loco2026/programme/",
+    "source_label": "Program"
+  },
+  {
+    "date": "2026-08-07",
+    "name": "ModeSwitch-LLM",
+    "project": "requestrouter",
+    "announcement": "was accepted for presentation at the COLM 2026 Workshop on Efficient Reasoning, a non-archival workshop."
+  },
+  {
+    "date": "2026-07-31",
+    "name": "RequestRouter",
+    "project": "requestrouter",
+    "announcement": "was accepted at LOCO 2026 and appears in the workshop proceedings.",
+    "source": "https://lancaster-university.github.io/loco2026/proceedings/",
+    "source_label": "Proceedings"
+  },
+  {
+    "date": "2026-07-15",
+    "name": "Modeling Information Blackouts",
+    "project": "blackouts",
+    "announcement": "was accepted for poster presentation at the AALTD workshop at ECML-PKDD 2026."
+  }
+]

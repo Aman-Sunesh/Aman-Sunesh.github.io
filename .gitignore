@@ -1,0 +1,11 @@
+/_site/
+/preview-gallery.html
+/asset-manifest.json
+/work/
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+.DS_Store
+Thumbs.db

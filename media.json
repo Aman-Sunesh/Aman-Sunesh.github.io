@@ -1,0 +1,186 @@
+{
+  "frodobots": [
+    {
+      "label": "Trajectory recovery and repeat routes",
+      "caption": "Reconstructed trajectories alongside the robot’s own camera view, followed by repeated visits to the same sidewalk route.",
+      "poster": "media/frodo-overview.webp",
+      "video": "media/frodo-overview.mp4"
+    }
+  ],
+  "wzdrive": [
+    {
+      "label": "Synchronized driving signals",
+      "caption": "Driver gaze and control inputs are synchronized with simulator views and the vehicle’s trajectory.",
+      "poster": "media/wz-signals.webp",
+      "video": "media/wz-signals.mp4"
+    },
+    {
+      "label": "Predicted trajectories and failure cases",
+      "caption": "Predicted and observed driving paths in challenging simulated work zones, including failed predictions.",
+      "poster": "media/wz-qualitative.webp",
+      "figure": "media/wz-qualitative-full.webp"
+    },
+    {
+      "label": "WZDrive model and training",
+      "caption": "How WZDrive learns from driver signals and scene context to forecast multiple plausible paths.",
+      "poster": "media/wz-architecture.webp",
+      "figure": "media/wz-architecture-full.webp"
+    }
+  ],
+  "pabta": [
+    {
+      "label": "Heavy payload transport",
+      "caption": "PABTA and the Xu gradient controller transport the same heavy payload in a matched planar simulation. Slow-motion replay.",
+      "poster": "media/pabta-heavy.webp",
+      "video": "media/pabta-heavy.mp4"
+    },
+    {
+      "label": "Offset payload transport",
+      "caption": "A matched planar simulation compares PABTA with the Xu gradient controller on an offset payload. Slow-motion replay.",
+      "poster": "media/pabta-offset.webp",
+      "video": "media/pabta-offset.mp4"
+    },
+    {
+      "label": "Independent confirmation case 224",
+      "caption": "PABTA did not meet the completion criteria in this matched simulation against a fixed-weight controller. Slow-motion replay.",
+      "poster": "media/pabta-limit.webp",
+      "video": "media/pabta-limit.mp4"
+    },
+    {
+      "label": "Case 202 diagnostic figure",
+      "caption": "Controller tracking, spacecraft attitude, and actuator behavior during the heavy-payload simulation.",
+      "poster": "media/pabta-diagnostics.webp",
+      "figure": "media/pabta-diagnostics-full.webp"
+    }
+  ],
+  "tita": [
+    {
+      "label": "Goal navigation on TITA",
+      "caption": "The physical TITA robot follows a planned route to a selected goal using the LiDAR occupancy map.",
+      "poster": "media/tita-goal.webp",
+      "video": "media/tita-goal.mp4"
+    },
+    {
+      "label": "Gaussian relocalization experiment",
+      "caption": "A separate Gaussian relocalization experiment compares candidate poses at visually similar stairways.",
+      "poster": "media/gaussian-relocalization.webp",
+      "figure": "media/gaussian-relocalization-full.webp"
+    }
+  ],
+  "requestrouter": [
+    {
+      "label": "Held-out latency comparison",
+      "caption": "Figure 1 compares RequestRouter and a frozen static policy across workload families.",
+      "poster": "media/router-result.webp",
+      "figure": "media/router-result-full.webp"
+    }
+  ],
+  "blackouts": [
+    {
+      "label": "Imputation error by blackout length",
+      "caption": "Figure 2 from the revised paper, with imputation RMSE by blackout-length bucket.",
+      "poster": "media/blackout-errors.webp",
+      "figure": "media/blackout-errors-full.webp"
+    },
+    {
+      "label": "Missingness discrimination",
+      "caption": "Figure 3 from the revised paper. ROC-AUC compares observed, causal-latent, and smoothed representations.",
+      "poster": "media/blackout-auc.webp",
+      "figure": "media/blackout-auc-full.webp"
+    }
+  ],
+  "dmp": [
+    {
+      "label": "Physical Franka cube transfer",
+      "caption": "A physical Franka arm places a blue cube on the workbench and returns toward its starting pose.",
+      "poster": "media/franka-lab-transfer.webp",
+      "video": "media/franka-lab-transfer.mp4"
+    },
+    {
+      "label": "Simulated Franka pick and place",
+      "caption": "MuJoCo simulation of a Franka pick-and-place cycle, shown with accelerated playback.",
+      "poster": "media/franka-sim-pick-place.webp",
+      "video": "media/franka-sim-pick-place.mp4"
+    }
+  ],
+  "maze": [
+    {
+      "label": "Navigation with live map",
+      "caption": "Maze navigation in the simulator, with the first-person view and estimated location on the map.",
+      "poster": "media/maze-map-nav.webp",
+      "video": "media/maze-map-nav.mp4"
+    },
+    {
+      "label": "Occupancy map reconstruction",
+      "caption": "Offline visual SLAM reconstructs the maze from the robot’s simulated camera views.",
+      "poster": "media/maze-map-build.webp",
+      "video": "media/maze-map-build.mp4"
+    },
+    {
+      "label": "Occupancy grid and planned path",
+      "caption": "The completed occupancy grid shows the A* route through the maze.",
+      "poster": "media/maze-route.webp",
+      "figure": "media/maze-route-full.webp"
+    }
+  ],
+  "indoor": [
+    {
+      "label": "Physical corridor navigation",
+      "caption": "A physical mobile robot tracks the corridor toward its AprilTag goal.",
+      "poster": "media/lidar-navigation.webp",
+      "video": "media/lidar-navigation.mp4"
+    },
+    {
+      "label": "Emergency stopping trial",
+      "caption": "A physical trial shows the LiDAR safety controller stopping the robot as it approaches an obstacle.",
+      "poster": "media/lidar-stop.webp",
+      "video": "media/lidar-stop.mp4"
+    },
+    {
+      "label": "Localization and navigation pipeline",
+      "caption": "System architecture connecting AprilTag localization, route planning, and motion control.",
+      "poster": "media/lidar-architecture.webp",
+      "figure": "media/lidar-architecture-full.webp"
+    }
+  ],
+  "edge": [
+    {
+      "label": "Raspberry Pi inference summary",
+      "caption": "TensorFlow Lite inference results on the Raspberry Pi.",
+      "poster": "media/edge-inference.webp",
+      "figure": "media/edge-inference-full.webp"
+    }
+  ],
+  "quantum": [
+    {
+      "label": "Quantum sensing experiment result",
+      "caption": "Optically detected magnetic resonance measured in the lab and plotted by the project’s experiment software.",
+      "poster": "media/odmr-run.webp",
+      "figure": "media/odmr-run-full.webp"
+    }
+  ],
+  "cyclegan": [
+    {
+      "label": "Bandhani style transfer examples",
+      "caption": "Examples of translating Bandhani textile patterns into contemporary visual styles.",
+      "poster": "media/bandhani-output.webp",
+      "figure": "media/bandhani-output-full.webp"
+    }
+  ],
+  "campus": [
+    {
+      "label": "Campus walkthrough",
+      "caption": "One outdoor-to-indoor route shown in the virtual campus tour.",
+      "poster": "media/campus-tour.webp",
+      "video": "media/campus-tour.mp4"
+    }
+  ],
+  "counter": [
+    {
+      "label": "Restaurant interaction",
+      "caption": "The player interacts with customers and checks orders at the restaurant counter.",
+      "poster": "media/counter-gameplay.webp",
+      "video": "media/counter-gameplay.mp4"
+    }
+  ]
+}
