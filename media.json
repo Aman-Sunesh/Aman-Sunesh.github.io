@@ -162,9 +162,9 @@
   "cyclegan": [
     {
       "label": "Bandhani style transfer slideshow",
-      "caption": "A 34-second slideshow of saved CycleGAN inputs and outputs in both translation directions.",
-      "poster": "media/bandhani-slideshow.webp",
-      "video": "media/bandhani-slideshow.mp4"
+      "caption": "Inputs are on the left and generated results are on the right. The final example shows the reverse translation, from contemporary art to Bandhani style.",
+      "poster": "media/bandhani-style-examples.webp",
+      "video": "media/bandhani-style-examples.mp4"
     }
   ],
   "campus": [
