@@ -147,6 +147,12 @@
   ],
   "edge": [
     {
+      "label": "Raspberry Pi inference latency and model size",
+      "caption": "FP16 and INT8 TensorFlow Lite models compared on Raspberry Pi 4. The latency averages cover ten CIFAR-10 samples, and the model file sizes are approximate.",
+      "poster": "media/edge-pi-benchmark.webp",
+      "video": "media/edge-pi-benchmark.mp4"
+    },
+    {
       "label": "Raspberry Pi inference performance",
       "caption": "Mean latency from the ten tested images, with the agreement count identified as a sample result.",
       "poster": "media/edge-latency.webp",

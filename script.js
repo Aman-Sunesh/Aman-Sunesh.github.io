@@ -25,6 +25,18 @@
     let playPreference;
     let opener;
 
+    function startPlayback(video) {
+        if (!video.paused || video.error) return;
+        video.play().catch(error => {
+            if (error.name === "AbortError") {
+                console.debug("Portfolio video playback interrupted", video.currentSrc, error.message);
+                return;
+            }
+            video.classList.remove("is-playing");
+            console.warn("Portfolio video could not play", video.currentSrc, error.name, error.message);
+        });
+    }
+
     function syncPlayback(video) {
         const play = (playPreference ?? !reducedMotion.matches) &&
             onscreen.has(video) && !video.closest("[hidden]") &&
@@ -35,7 +47,7 @@
         }
         if (!video.getAttribute("src")) video.src = video.dataset.src;
         video.muted = true;
-        video.play().catch(() => video.classList.remove("is-playing"));
+        startPlayback(video);
     }
 
     function refreshPlayback() {
@@ -44,18 +56,23 @@
     }
 
     if ("IntersectionObserver" in window) {
+        const frames = new Map(clips.map(clip => [clip.closest(".media-frame"), clip]));
         const observer = new IntersectionObserver(events => {
             for (const event of events) {
-                if (event.isIntersecting && event.intersectionRatio >= .45) onscreen.add(event.target);
-                else onscreen.delete(event.target);
-                syncPlayback(event.target);
+                const clip = frames.get(event.target);
+                if (event.isIntersecting) onscreen.add(clip);
+                else onscreen.delete(clip);
+                syncPlayback(clip);
             }
-        }, { threshold: [.45] });
-        for (const clip of clips) {
+        });
+        for (const [frame, clip] of frames) {
             clip.addEventListener("playing", () => clip.classList.add("is-playing"));
             clip.addEventListener("pause", () => clip.classList.remove("is-playing"));
-            clip.addEventListener("error", () => clip.classList.remove("is-playing"));
-            observer.observe(clip);
+            clip.addEventListener("error", () => {
+                clip.classList.remove("is-playing");
+                console.warn("Portfolio video failed to load", clip.currentSrc, clip.error?.message);
+            });
+            observer.observe(frame);
         }
     }
 
@@ -92,7 +109,7 @@
         viewerMedia.replaceChildren(media);
         viewer.showModal();
         refreshPlayback();
-        if (media instanceof HTMLVideoElement && !reducedMotion.matches) media.play().catch(() => {});
+        if (media instanceof HTMLVideoElement && !reducedMotion.matches) startPlayback(media);
     });
 
     function closeViewer() {

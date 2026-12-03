@@ -220,31 +220,53 @@ def home():
         </section>
         <section id="about" class="about" aria-labelledby="about-title">
             <div class="section-title"><h2 id="about-title">About</h2></div>
-            <div class="about-grid">
-                <div><section><h3>Research experience</h3><dl>
-                    <dt>AI4CE Lab, NYU</dt><dd>Undergraduate researcher with Chen Feng · Aug 2026–present. Multisensor navigation, place recognition, and critical-event benchmarks.</dd>
-                    <dt>NYU Abu Dhabi senior capstone</dt><dd>Advised by Yi Fang and Anthony Tzes · Aug 2026–present. TITA navigation, visual SLAM, and Gaussian relocalization.</dd>
-                    <dt><a href="https://nyuad-reach-lab.github.io/people/index.html">REACH Lab, NYU Abu Dhabi</a></dt><dd>Student research assistant with Fares Abu-Dakka · Sep–Oct 2026. Cartesian movement primitives on Franka Research 3.</dd>
-                    <dt>BiLAB, NYU Tandon</dt><dd>Research assistant with Semiha Ergan and mentor Shuo Zhang · Jun–Sep 2026. Work-zone trajectory forecasting.</dd>
-                    <dt>Dynamical Systems Lab, NYU CUSP</dt><dd>Research assistant · Spring 2026. Geospatial migration and hazard analysis using Poisson gravity models.</dd>
-                    <dt>Center for Quantum and Topological Systems, NYU Abu Dhabi</dt><dd>Student research assistant with Asif Equbal · Sep 2024–Sep 2025. NV-center diamond spectroscopy and experiment software.</dd>
-                </dl></section>
-                <section id="teaching"><h3>Teaching, Mentoring, and Leadership</h3><dl>
-                    <dt>Peer tutor · Computer science, mathematics, and engineering</dt><dd>Aug 2024–present. I have delivered over 300 hours of undergraduate tutoring through the NYUAD Academic Resource Center, NYU Tandon’s OASIS/TRIO Scholars PASS program, and independent tutoring.</dd>
-                    <dt>Campus Spaces Committee Chair · NYUAD Student Government</dt><dd>Aug 2024–May 2025. I led initiatives with multiple campus departments on student facilities, connectivity, and sustainability.</dd>
-                    <dt>Engineering volunteer · Urbz</dt><dd>Jan–May 2025. I mapped emergency routes in Dharavi’s Koliwada neighborhood using field surveys, GPS, and OpenStreetMap, and helped plan fire response and infrastructure improvements.</dd>
-                </dl></section></div>
-                <div><section id="education"><h3>Education</h3><dl>
-                    <dt>New York University Abu Dhabi</dt><dd>B.S. Computer Engineering, minor in Applied Mathematics · Expected May 2027 · GPA 3.988/4.000. Selected courses include Space Robotics, Control Systems Engineering, Embedded Systems, Applied Machine Learning, Data Structures &amp; Algorithms, and Mathematical Modeling.</dd>
-                    <dt>NYU Tandon School of Engineering</dt><dd>Undergraduate study away · Aug 2025–May 2026 · GPA 4.000/4.000. Selected courses include Robot Vision, Robotic Locomotion &amp; Manipulation, Probabilistic Time Series Analysis, Efficient AI &amp; Hardware Accelerator Design, and Artificial Intelligence.</dd>
-                </dl></section>
-                <section id="awards"><h3>Selected recognition</h3><ul class="recognition">
-                    <li>First place, Best Research Poster, NYUAD Summer Research Symposium (2025)</li>
-                    <li>iGEM Gold Medal and Best Integrated Human Practices (2025)</li>
-                    <li>NYUAD Undergraduate Summer Research Grant (2026)</li>
-                    <li>International Youth Math Challenge, Silver Honour (2023)</li>
-                    <li>IBM Qiskit Global Summer School · Quantum Excellence badge (2024)</li>
-                </ul></section></div>
+            <section id="education" class="profile-section" aria-labelledby="education-title">
+                <h3 id="education-title">Education</h3>
+                <ul class="profile-list education-list">
+                    <li>
+                        <div class="profile-row"><h4>New York University Abu Dhabi</h4><p class="profile-gpa">GPA <strong>3.988</strong> / 4.000</p></div>
+                        <p>B.S. Computer Engineering · Minor in Applied Mathematics</p>
+                        <p class="profile-date">Expected May 2027</p>
+                        <p class="profile-note">Selected coursework · Space Robotics, Control Systems Engineering, Embedded Systems, Applied Machine Learning, Data Structures &amp; Algorithms, and Mathematical Modeling.</p>
+                    </li>
+                    <li>
+                        <div class="profile-row"><h4>NYU Tandon School of Engineering</h4><p class="profile-gpa">GPA <strong>4.000</strong> / 4.000</p></div>
+                        <p>Undergraduate study away</p>
+                        <p class="profile-date">Aug 2025–May 2026</p>
+                        <p class="profile-note">Selected coursework · Robot Vision, Robotic Locomotion &amp; Manipulation, Probabilistic Time Series Analysis, Efficient AI &amp; Hardware Accelerator Design, and Artificial Intelligence.</p>
+                    </li>
+                </ul>
+            </section>
+            <section class="profile-section" aria-labelledby="experience-title">
+                <h3 id="experience-title">Research Experience</h3>
+                <ol class="profile-list experience-list">
+                    <li><div class="profile-row"><h4>AI4CE Lab, NYU</h4><p class="profile-date">Aug 2026–present</p></div><p><strong>Undergraduate researcher</strong> · <span class="profile-note">Chen Feng</span></p><p>Multisensor navigation, place recognition, and critical-event benchmarks.</p></li>
+                    <li><div class="profile-row"><h4>NYU Abu Dhabi</h4><p class="profile-date">Aug 2026–present</p></div><p><strong>Senior capstone</strong> · <span class="profile-note">Advised by Yi Fang and Anthony Tzes</span></p><p>TITA navigation, visual SLAM, and Gaussian relocalization.</p></li>
+                    <li><div class="profile-row"><h4><a href="https://nyuad-reach-lab.github.io/people/index.html">REACH Lab, NYU Abu Dhabi</a></h4><p class="profile-date">Sep–Oct 2026</p></div><p><strong>Student research assistant</strong> · <span class="profile-note">Fares Abu-Dakka</span></p><p>Cartesian movement primitives on Franka Research 3.</p></li>
+                    <li><div class="profile-row"><h4>BiLAB, NYU Tandon</h4><p class="profile-date">Jun–Sep 2026</p></div><p><strong>Research assistant</strong> · <span class="profile-note">Semiha Ergan and mentor Shuo Zhang</span></p><p>Work-zone trajectory forecasting.</p></li>
+                    <li><div class="profile-row"><h4>Dynamical Systems Lab, NYU CUSP</h4><p class="profile-date">Spring 2026</p></div><p><strong>Research assistant</strong></p><p>Geospatial migration and hazard analysis using Poisson gravity models.</p></li>
+                    <li><div class="profile-row"><h4>Center for Quantum and Topological Systems, NYU Abu Dhabi</h4><p class="profile-date">Sep 2024–Sep 2025</p></div><p><strong>Student research assistant</strong> · <span class="profile-note">Asif Equbal</span></p><p>NV-center diamond spectroscopy and experiment software.</p></li>
+                </ol>
+            </section>
+            <div class="profile-section profile-service">
+                <section id="teaching" aria-labelledby="teaching-title">
+                    <h3 id="teaching-title">Teaching, Mentoring, and Leadership</h3>
+                    <ul class="profile-list">
+                        <li><h4>Peer tutor</h4><p class="profile-date">Aug 2024–present</p><p>Over 300 hours of undergraduate tutoring in computer science, mathematics, and engineering through the NYUAD Academic Resource Center, NYU Tandon’s OASIS/TRIO Scholars PASS program, and independent tutoring.</p></li>
+                        <li><h4>Campus Spaces Committee Chair</h4><p class="profile-date">NYUAD Student Government · Aug 2024–May 2025</p><p>Led initiatives with campus departments on student facilities, connectivity, and sustainability.</p></li>
+                        <li><h4>Engineering volunteer</h4><p class="profile-date">Urbz · Jan–May 2025</p><p>Mapped emergency routes in Dharavi’s Koliwada neighborhood using field surveys, GPS, and OpenStreetMap. Helped plan fire response and infrastructure improvements.</p></li>
+                    </ul>
+                </section>
+                <section id="awards" aria-labelledby="awards-title">
+                    <h3 id="awards-title">Honors and Awards</h3>
+                    <ul class="profile-list">
+                        <li><h4>Best Research Poster, first place</h4><p class="profile-note">NYUAD Summer Research Symposium · 2025</p></li>
+                        <li><h4>iGEM Gold Medal</h4><p class="profile-note">Best Integrated Human Practices · 2025</p></li>
+                        <li><h4>Undergraduate Summer Research Grant</h4><p class="profile-note">NYUAD · 2026</p></li>
+                        <li><h4>Silver Honour</h4><p class="profile-note">International Youth Math Challenge · 2023</p></li>
+                        <li><h4>Quantum Excellence badge</h4><p class="profile-note">IBM Qiskit Global Summer School · 2024</p></li>
+                    </ul>
+                </section>
             </div>
         </section>
         <section id="contact" class="contact"><h2>Contact</h2><p>For research and collaboration, email <a href="mailto:as18181@nyu.edu">as18181@nyu.edu</a>.</p></section>
