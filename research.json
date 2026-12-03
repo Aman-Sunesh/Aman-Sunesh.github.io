@@ -1,6 +1,6 @@
 [
   {
-    "id":"frodobots", "name":"FrodoBots-27K", "title":"FrodoBots-27K: A Multi-Sensor Robot Navigation Dataset with Critical-Event Detection and Multi-Traverse Alignment",
+    "id":"frodobots", "name":"FrodoBots-27K", "title":"NYU-FrodoBots-27K: A Multi-Sensor Robot Navigation Dataset with Critical-Event Detection and Multi-Traverse Alignment",
     "type":"publication", "status":"CoRL 2026 SISREN Workshop · Accepted workshop paper · Spotlight",
     "authors":"Jiahao Ren*, Yifei Ma*, Aman Sunesh*, Ruixuan Zhang, Xinhao Liu, Chen Feng, Yongqing Liang",
     "areas":["perception","navigation","learning"], "tags":["Multisensor fusion","Place recognition","Critical events"],
@@ -15,9 +15,18 @@
     "authors":"Shuo Zhang*, Aman Sunesh*, Semiha Ergan, Kaan Ozbay",
     "areas":["navigation","perception","learning"], "tags":["Trajectory forecasting","Driver gaze","Simulation"],
     "summary":"I co-developed WZDrive-Data and a participant-disjoint forecasting benchmark, and co-developed the predictor that uses work-zone geometry, surrounding traffic, and human driving signals to estimate multiple plausible ego trajectories.",
-    "metrics":[["1,183 segments","from 33 drivers"],["1.09 / 2.12 m","preprint minADE / minFDE (K = 6)"],["7.18% / 13.18%","lower minADE / minFDE vs. best baseline per metric"]],
+    "metrics":[["1,183 segments","from 33 drivers"],["1.09 / 2.12 m","preprint minADE / minFDE (K = 6)"],["7.18% / 13.18%","lower preprint minADE / minFDE vs. best baseline per metric"]],
     "links":[["Project","https://shuo9898-zs.github.io/wzdrive/"],["Preprint","https://arxiv.org/abs/2610.12747"]],
     "details":[["Dataset and benchmark","I co-developed WZDrive-Data and established the participant-disjoint K = 6 forecasting benchmark. The 26,892 prediction windows align vehicle trajectories, driver gaze and controls, surrounding agents, and work-zone context."],["Model and comparison","I co-developed the work-zone-conditioned model and compared it with physics-based and learned baselines, including LAFormer, MTR, and QCNet. The benchmark checks both displacement along the trajectory and where it ends."],["Evaluation scope","Human participants drove in simulated work zones. The reported errors come from held-out drivers in that benchmark. The accepted HRI paper uses the title above. The linked arXiv preprint retains its earlier title."]]
+  },
+  {
+    "id":"dmp", "name":"Franka manipulation", "title":"Dynamic Movement Primitives for Franka Robot Manipulation",
+    "type":"engineering", "status":"REACH Lab · Research implementation · Sep–Oct 2026",
+    "areas":["learning","control"], "tags":["Franka Research 3","Learning from demonstration","MoveIt"],
+    "summary":"I extended and deployed a Cartesian dynamic movement primitives framework on Franka Research 3 to learn, reproduce, and adapt demonstrated pick-and-place trajectories. I integrated ROS 2, MoveIt, and RealSense RGB-D perception for hardware execution and MuJoCo for simulation testing.",
+    "metrics":[],
+    "links":[],
+    "details":[["Learning the pick-and-place motion","Two hand-guided demonstrations train separate Cartesian primitives for picking and placing. The primitives describe the tool position and orientation, then generate waypoints for the adapted motion."],["Perception and robot execution","A wrist-mounted RealSense D455 detects the blue cube for task adaptation. The primitives supply the learned waypoints, and MoveIt solves collision-aware inverse kinematics. MuJoCo provides the environment for simulation testing."],["What the demonstrations show","The simulation shows a tabletop pick-and-place cycle. The hardware demonstrations show the arm handling physical cubes. The clips illustrate the workflow and do not quantify trajectory adaptation."]]
   },
   {
     "id":"tita", "name":"TITA navigation", "title":"Semantic 3D Gaussian Splatting for Localization and Object-Goal Navigation",
@@ -25,46 +34,9 @@
     "advisors":"Advisors: Professors Yi Fang and Anthony Tzes",
     "areas":["perception","navigation"], "tags":["3D Gaussian Splatting","RGB-D SLAM","ROS 2"],
     "summary":"I deployed and optimized ROS 2 navigation on a TITA wheeled-bipedal robot and integrated TinyNav RGB-D SLAM with LoMa features. My ongoing research investigates perceptual aliasing in Gaussian-based localization, where distinct physical locations can produce nearly identical visual observations. I am exploring probabilistic landmark association and active viewpoint selection to resolve localization ambiguities and support reliable object-goal navigation.",
-    "metrics":[], "links":[],
-    "details":[["Physical navigation","I deployed and optimized a ROS 2 pipeline that combines LiDAR occupancy-grid mapping, map-based localization, A* path planning, and NeuPAN obstacle avoidance. The physical TITA robot navigated to user-selected locations."],["Visual mapping and localization","I integrated TinyNav RGB-D SLAM on TITA, replacing SuperPoint and LightGlue with LoMa for feature extraction and matching. The robot reconstructed its surroundings and localized in the resulting map."],["Gaussian relocalization","The separate 3D Gaussian Splatting study investigates ambiguous six-degree-of-freedom poses in repeated structures. I am exploring probabilistic landmark association and active viewpoint selection to distinguish geometrically consistent locations."]]
-  },
-  {
-    "id":"pabta", "name":"PABTA", "title":"PABTA: Adaptive Control of Free-Floating Space Manipulators",
-    "type":"ongoing", "status":"Adaptive control study · 2026 · Numerical simulation",
-    "authors":"Aman Sunesh",
-    "areas":["control","learning"], "tags":["Adaptive control","Payload identification","Reaction null space"],
-    "summary":"I developed an adaptive reaction null space controller for a free-floating manipulator carrying unknown payloads. Recursive parameter identification, payload-adaptive trajectory optimization, and null space posture control help the arm track its intended path while limiting spacecraft attitude disturbance in torque-constrained simulations.",
-    "metrics":[["Up to 100 kg","payload in selected numerical cases"],["Submillimeter","geometric path error in selected numerical cases"]],
+    "metrics":[],
     "links":[],
-    "details":[["Control architecture","The controller updates payload estimates online, adapts the reference trajectory to those estimates, and controls posture in the reaction null space. The planar transport studies compare controllers with common initial conditions, task references, and actuator constraints."],["Measures of success","Geometric path error measures the shape of the tool path. The controller comparisons also examine timed tracking error, mission completion, spacecraft attitude, and actuator limits."],["Limits of the numerical study","In a separate 36-case confirmation, PABTA met the success criteria in 14 cases. The fixed-weight and tracking-priority adaptive torque controllers each met them in 16. The demonstrations, including the failure case below, are planar numerical simulations. Hardware validation remains outside the scope of the study."]]
-  },
-  {
-    "id":"requestrouter", "name":"RequestRouter", "title":"RequestRouter: Request-Boundary Routing for Efficient Single-GPU LLM Inference",
-    "type":"publication", "status":"LOCO 2026 · Workshop proceedings paper", "secondary":"ModeSwitch-LLM · Accepted at the COLM 2026 Workshop on Efficient Reasoning · Non-archival",
-    "authors":"Aman Sunesh, Ali Alshehhi, Hivansh Dhakne",
-    "areas":["ml"], "tags":["LLM serving","Quantization","Energy efficiency"],
-    "summary":"I co-developed a lightweight controller that uses inexpensive workload features to select a fixed serving mode per request, including quantization, speculative decoding, caching, and batching. We evaluated the controller on 30,000 A100 executions.",
-    "metrics":[["2.10×","mean latency speedup"],["0.48×","energy ratio vs. FP16"],["99.6%","of FP16 macro accuracy in a separate evaluation"]],
-    "links":[["Paper","https://arxiv.org/abs/2605.23057"],["Proceedings","https://arxiv.org/abs/2608.02072"],["Code","https://github.com/ModeSwitch-LLM/ModeSwitch-LLM"]],
-    "details":[["Selecting a serving mode","The router chooses among fixed serving configurations such as quantization, speculative decoding, prefix caching, batching, and hybrid modes using request features."],["Matched efficiency evaluation","A smaller repeated-measurement check found a 1.93× latency speedup and a 0.523× energy ratio. The evaluation used an 8B instruction model served with vLLM."],["Separate model-quality evaluation","The model-quality results are from a separate automatic benchmark. Serving efficiency depends on the workload mix, model, and hardware."],["Publication and workshop versions","The RequestRouter paper appears in the LOCO workshop proceedings. A related version titled ModeSwitch-LLM: A Lightweight Phase-Aware Controller for Cross-Mode LLM Inference on a Single GPU was accepted for presentation at the non-archival COLM Workshop on Efficient Reasoning."]]
-  },
-  {
-    "id":"dmp", "name":"Franka manipulation", "title":"Dynamic Movement Primitives for Franka Robot Manipulation",
-    "type":"engineering", "status":"REACH Lab · Research implementation · Sep–Oct 2026",
-    "areas":["learning","control"], "tags":["Franka Research 3","Learning from demonstration","MoveIt"],
-    "summary":"I extended and deployed a Cartesian dynamic movement primitives framework on Franka Research 3 to learn, reproduce, and adapt demonstrated pick-and-place trajectories. I integrated ROS 2, MoveIt, and RealSense RGB-D perception for hardware execution and MuJoCo for simulation testing.",
-    "metrics":[], "links":[],
-    "details":[["Learning the pick-and-place motion","Two hand-guided demonstrations train separate Cartesian primitives for picking and placing. The primitives describe the tool position and orientation, then generate waypoints for the adapted motion."],["Perception and robot execution","A wrist-mounted RealSense D455 detects the blue cube for task adaptation. The primitives supply the learned waypoints, and MoveIt solves collision-aware inverse kinematics. MuJoCo provides the environment for simulation testing."],["What the demonstrations show","The simulation shows a tabletop pick-and-place cycle. The hardware demonstrations show the arm handling physical cubes. The clips illustrate the workflow and do not quantify trajectory adaptation."]]
-  },
-  {
-    "id":"blackouts", "name":"Information blackouts", "title":"Modeling Information Blackouts in Missing-Not-at-Random Time Series Data",
-    "type":"publication", "status":"AALTD 2026 at ECML-PKDD · Accepted for poster presentation",
-    "authors":"Aman Sunesh, Allan Ma, Siddarth Nilol",
-    "areas":["ml"], "tags":["Probabilistic modeling","Kalman filtering","Traffic sensors"],
-    "summary":"We developed a latent state-space model in which the pattern of traffic-sensor dropout carries information about unobserved traffic. Our study separates blackout reconstruction from post-blackout forecasting and tests whether latent state estimates help predict missingness.",
-    "metrics":[["4.177 vs. 4.264 mph","pooled imputation RMSE: MNAR vs. MAR"],["0.784 vs. 0.685","missingness ROC-AUC: causal latent vs. observed features"]],
-    "links":[["Paper","https://arxiv.org/abs/2601.01480"],["Archive","https://zenodo.org/records/18146528"],["Code","https://github.com/BlackoutBayes/Modeling-Information-Blackouts-in-MNAR-Time-Series"]],
-    "details":[["Inference and protocol","The model combines linear traffic dynamics with a Bernoulli missingness channel. We used extended Kalman filtering, Rauch–Tung–Striebel smoothing, and approximate EM on 300 aligned Seattle blackout windows."],["Accuracy and cost","The revised paper reports a small pooled RMSE improvement over the MAR model and 41% more filtering and smoothing time. Its compact model ranked second in pooled RMSE under the shared neural baseline comparison."]]
+    "details":[["Physical navigation","I deployed and optimized a ROS 2 pipeline that combines LiDAR occupancy-grid mapping, map-based localization, A* path planning, and NeuPAN obstacle avoidance. The physical TITA robot navigated to user-selected locations."],["Visual mapping and localization","I integrated TinyNav RGB-D SLAM on TITA, replacing SuperPoint and LightGlue with LoMa for feature extraction and matching. The robot reconstructed its surroundings and localized in the resulting map."],["Gaussian relocalization","The separate 3D Gaussian Splatting study investigates ambiguous six-degree-of-freedom poses in repeated structures. I am exploring probabilistic landmark association and active viewpoint selection to distinguish geometrically consistent locations."]]
   },
   {
     "id":"maze", "name":"Visual SLAM maze", "title":"Autonomous Maze Navigation Using Visual-Geometric SLAM",
@@ -74,6 +46,45 @@
     "metrics":[["1st of 19","course project teams"],["0.051 m","final translation error"],["2.07×","faster than the runner-up"]],
     "links":[["Code","https://github.com/Aman-Sunesh/Autonomous-Maze-Navigation-Using-Visual-SLAM"]],
     "details":[["From images to waypoints","An offline visual geometry stage builds a map from exploration images and robot logs. Online localization uses RootSIFT-VLAD retrieval with geometric refinement before a direction-aware planner sends waypoints."],["Evaluation scope","The reported challenge results are from the simulated Robot Vision final challenge. They measure relative completion time and translation error at the goal."]]
+  },
+  {
+    "id":"pabta", "name":"PABTA", "title":"PABTA: Payload-Adaptive Budget-Aware Torque Allocation",
+    "type":"ongoing", "status":"Ongoing numerical research · Planar simulations",
+    "authors":"Aman Sunesh",
+    "areas":["control","learning"], "tags":["Direct torque allocation","Payload identification","Attitude regulation"],
+    "summary":"I developed PABTA to allocate limited actuator authority between Cartesian tracking and spacecraft attitude regulation after a free-floating manipulator captures an unknown payload. It estimates payload mass and center-of-mass offset online, then allocates joint torques directly within speed-dependent motor limits. The allocation increases the priority of attitude regulation as the spacecraft approaches its allowed attitude deviation.",
+    "metrics":[["0.38 mm","PABTA timed tracking RMS · Case 202"],["0.30 mm","PABTA timed tracking RMS · Case 208"],["14 of 36","mission passes in independent planar confirmation"]],
+    "links":[],
+    "details":[["Post-capture identification and torque allocation","After a defined, co-moving attachment, bounded least squares estimates payload mass and a signed axial center-of-mass offset from measured motion. PABTA uses the resulting dynamics to allocate finite joint torque between Cartesian tracking and base yaw regulation. Motor torque bounds depend on joint speed. Predicted attitude and speed deviations are penalized in the allocation objective."],["Matched controller comparisons","Cases 202 and 208 compare PABTA with a finite-torque Xu gradient adapter using the same initial states, reference trajectories, actuator limits, and measurement conditions. The comparisons distinguish geometric path error from time-aligned tracking error and mission completion."],["Independent confirmation and scope","In a separate 36-case planar confirmation, PABTA met the mission criteria in 14 cases. The fixed-weight and tracking-priority adaptive torque controllers each met them in 16. Case 224 documents an unsuccessful PABTA trial. The study covers rigid planar post-attachment transport. Spatial dynamics, capture-impact behavior, and hardware validation remain open."]]
+  },
+  {
+    "id":"quantum", "name":"NV-center sensing", "title":"NV-Center Quantum Sensing Platform",
+    "type":"engineering", "status":"NYU Abu Dhabi · Experimental platform",
+    "areas":["perception"], "tags":["Quantum sensing","ODMR","PyQt6"],
+    "summary":"Integrated optics, microwave control, photon detection, and timing hardware into a diamond spectrometer. Built a PyQt6/QuPyt experiment interface and obtained ODMR spectra.",
+    "metrics":[],
+    "links":[["Code","https://github.com/Aman-Sunesh/QuPyT-GUI-for-Quantum-Sensing-Experiments"]],
+    "details":[["Optically detected magnetic resonance","The measurement sweeps the microwave frequency and records the optical signal from nitrogen-vacancy centers in diamond. The displayed data points were digitized from the recorded QuPyt result."]]
+  },
+  {
+    "id":"requestrouter", "name":"RequestRouter", "title":"RequestRouter: Request-Boundary Routing for Efficient Single-GPU LLM Inference",
+    "type":"publication", "status":"LOCO 2026 · Workshop proceedings paper", "secondary":"ModeSwitch-LLM · Accepted at the COLM 2026 Workshop on Efficient Reasoning · Non-archival",
+    "authors":"Aman Sunesh, Ali Alshehhi, Hivansh Dhakne",
+    "areas":["ml"], "tags":["LLM serving","Quantization","Energy efficiency"],
+    "summary":"I co-developed a lightweight controller that uses inexpensive workload features to select a fixed serving mode per request, including quantization, speculative decoding, caching, and batching. We evaluated the controller on 30,000 A100 executions.",
+    "metrics":[["2.10×","mean latency speedup"],["0.48×","energy ratio vs. FP16"],["99.6%","of FP16 macro accuracy in a separate evaluation"]],
+    "links":[["Paper","https://arxiv.org/abs/2605.23057"],["Proceedings","https://arxiv.org/abs/2608.02072"],["Code","https://github.com/ModeSwitch-LLM/ModeSwitch-LLM"]],
+    "details":[["Selecting a serving mode","The router chooses among fixed serving configurations such as quantization, speculative decoding, prefix caching, batching, and hybrid modes using request features."],["Matched efficiency evaluation","The matched A100 evaluation covered 4,320 generations and found a 1.93× latency speedup and a 0.523× energy ratio versus FP16. The 30,000-execution full-scale evaluation is reported separately."],["Separate model-quality evaluation","The model-quality results are from a separate automatic benchmark. Serving efficiency depends on the workload mix, model, and hardware."],["Publication and workshop versions","The RequestRouter paper appears in the LOCO workshop proceedings. A related version titled ModeSwitch-LLM: A Lightweight Phase-Aware Controller for Cross-Mode LLM Inference on a Single GPU was accepted for presentation at the non-archival COLM Workshop on Efficient Reasoning."]]
+  },
+  {
+    "id":"blackouts", "name":"Information blackouts", "title":"Modeling Information Blackouts in Missing Not-At-Random Time Series Data",
+    "type":"publication", "status":"AALTD 2026 at ECML-PKDD · Accepted for poster presentation",
+    "authors":"Aman Sunesh, Allan Ma, Siddarth Nilol",
+    "areas":["ml"], "tags":["Probabilistic modeling","Kalman filtering","Traffic sensors"],
+    "summary":"We developed a latent state-space model in which the pattern of traffic-sensor dropout carries information about unobserved traffic. Our study separates blackout reconstruction from post-blackout forecasting and tests whether latent state estimates help predict missingness.",
+    "metrics":[["8 of 9","neural baselines beaten on pooled imputation RMSE"],["≈1/650","of TimesNet’s raw parameter storage"],["+9.95 points","missingness ROC-AUC versus observed-only features"]],
+    "links":[["Paper","https://arxiv.org/abs/2601.01480v3"],["Archive","https://zenodo.org/records/18146528"],["Code","https://github.com/BlackoutBayes/Modeling-Information-Blackouts-in-MNAR-Time-Series"]],
+    "details":[["Inference and protocol","The model combines linear traffic dynamics with a Bernoulli missingness channel. We used extended Kalman filtering, Rauch–Tung–Striebel smoothing, and approximate EM on 300 aligned Seattle blackout windows."],["Accuracy and model storage","On the same Seattle test windows and held-out measurements, MNAR-LDS ranked second on pooled imputation RMSE (4.177 mph versus 4.126 for TimesNet). The pooled difference was statistically unresolved. MNAR-LDS had lower 95th-percentile window error and slightly lower long-blackout error, with 0.220 MiB of raw parameter storage versus 143.344 MiB for TimesNet."],["Missingness and forecast experiments","A separate Seattle diagnostic improved next-step missingness ROC-AUC from 0.6849 to 0.7844 using the predicted latent state. In a controlled METR-LA test with injected state-dependent blackouts, MNAR-LDS reduced 30-minute forecast RMSE by 6.34% against MAR-LDS. With naturally occurring Seattle blackouts, adding the missingness channel reduced pooled imputation RMSE from 4.264 to 4.177 mph and increased filtering and smoothing time by 41% versus MAR-LDS."]]
   },
   {
     "id":"indoor", "name":"LiDAR and AprilTag navigation", "title":"Autonomous Indoor Navigation with LiDAR and AprilTag Landmarks",
@@ -90,34 +101,34 @@
     "areas":["ml"], "tags":["Distillation","INT8","TensorFlow Lite"],
     "summary":"Distilled a MobileNetV2 student from a hybrid Vision Transformer teacher and evaluated FP16 and INT8 deployment on Raspberry Pi 4.",
     "metrics":[["10×","INT8 inference speedup"],["40%","smaller deployed model"]],
-    "links":[["Code","https://github.com/Aman-Sunesh/Edge-AI-Distillation-and-TFLite-Deployment-on-Raspberry-Pi"]]
-  },
-  {
-    "id":"quantum", "name":"NV-center sensing", "title":"NV-Center Quantum Sensing Platform",
-    "type":"engineering", "status":"NYU Abu Dhabi · Experimental platform",
-    "areas":["perception"], "tags":["Quantum sensing","ODMR","PyQt6"],
-    "summary":"Integrated optics, microwave control, photon detection, and timing hardware into a diamond spectrometer. Built a PyQt6/QuPyt experiment interface and obtained ODMR spectra.",
-    "metrics":[], "links":[["Code","https://github.com/Aman-Sunesh/QuPyT-GUI-for-Quantum-Sensing-Experiments"]]
+    "links":[["Code","https://github.com/Aman-Sunesh/Edge-AI-Distillation-and-TFLite-Deployment-on-Raspberry-Pi"]],
+    "details":[["Raspberry Pi measurements","The measurements compare FP16 and INT8 TensorFlow Lite deployment. The agreement count describes the ten images tested on the device."]]
   },
   {
     "id":"cyclegan", "name":"Bandhani style transfer", "title":"Bandhani-to-Modern Cultural Style Transfer",
     "type":"engineering", "status":"Computer vision · Engineering project",
     "areas":["ml"], "tags":["PyTorch","CycleGAN","Gradio"],
     "summary":"Built a CycleGAN pipeline for unpaired image translation between Bandhani textile motifs and modern art, with an interactive Gradio interface.",
-    "metrics":[], "links":[["Code","https://github.com/Aman-Sunesh/CycleGAN-for-Cultural-Style-Transfer-Translating-Bandhani-Textile-Motifs-to-Contemporary-Style"]]
+    "metrics":[],
+    "links":[["Code","https://github.com/Aman-Sunesh/CycleGAN-for-Cultural-Style-Transfer-Translating-Bandhani-Textile-Motifs-to-Contemporary-Style"]],
+    "details":[["Bidirectional translation","The examples show how the same CycleGAN pipeline translates from Bandhani to contemporary style and from contemporary style to Bandhani."]]
   },
   {
     "id":"campus", "name":"eCampusExplorer", "title":"eCampusExplorer: NYUAD Virtual Campus Tour",
     "type":"engineering", "status":"Interactive software project",
     "areas":["software"], "tags":["Virtual tour","Interaction design"],
     "summary":"An interactive campus walkthrough connects outdoor paths and interior spaces using a first-person interface.",
-    "metrics":[], "links":[]
+    "metrics":[],
+    "links":[],
+    "details":[["First-person navigation","The tour connects the courtyard, interior corridors, and shared gathering spaces on the NYU Abu Dhabi campus."]]
   },
   {
     "id":"counter", "name":"Behind the Counter", "title":"Behind the Counter",
     "type":"engineering", "status":"Interactive software project",
     "areas":["software"], "tags":["Roblox","Interaction design"],
-    "summary":"An interactive restaurant game with a first-person work area and a customer-facing order flow.",
-    "metrics":[], "links":[]
+    "summary":"A first-person cafe game that combines preparing and serving orders, an interactive stress mechanic, and a story that unfolds across shifts.",
+    "metrics":[],
+    "links":[],
+    "details":[["Cafe simulation","The player takes and prepares orders while managing the growing queue. Milo can help with orders, and a guided breathing exercise responds to the in-game stress mechanic. Special visitors and after-work scenes connect the shifts to the story."]]
   }
 ]

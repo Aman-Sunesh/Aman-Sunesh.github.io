@@ -15,9 +15,9 @@ The build regenerates `_site/` with the homepage, project pages, sitemap, and th
 
 ## Update the site
 
-- Edit `research.json` for research descriptions, author lists, links, and results. An entry with `details` gets a project page and a sitemap URL based on its `id`.
+- Edit `research.json` for research descriptions, author lists, links, and results. The order of entries sets the homepage order. An entry with `details` gets a project page and a sitemap URL based on its `id`.
 - Edit `news.json` for milestones. Use `YYYY-MM-DD` dates and link to the corresponding project by its `id`. The homepage shows the six most recent items and moves older items into the expandable archive.
-- Edit `media.json` to select public media for each project. The first entry is the homepage preview. Later entries appear on the project detail page. Use WebP posters and silent H.264 MP4 previews, and describe simulations or sped-up playback explicitly in each caption.
+- Edit `media.json` to select public media for each project. The first entry is the homepage preview. Later entries appear on the project detail page. Use WebP posters and H.264 MP4 videos with web-optimized encoding. Videos start muted. Describe simulations and accelerated playback in their captions. Keep the comparison gallery and unused media local.
 - Replace `cv/Aman_Sunesh_CV.pdf` with the public CV. Keep original research files and unpublished material outside this repository.
 
 ## Deploy to GitHub Pages

@@ -145,7 +145,7 @@ def preview(item, prefix="", autoload=True):
         <span class="media-frame"><img src="{poster}" loading="lazy" decoding="async" width="800" height="450" alt="{alt}"></span>
         <span class="media-action" aria-hidden="true">View figure</span></a>'''
 
-def entry(project):
+def entry(project, category_anchor=""):
     asset = MEDIA.get(project["id"], [None])[0]
     if asset:
         media = preview(asset)
@@ -155,19 +155,18 @@ def entry(project):
     title = work_title(project)
     title = f'<a href="{href}">{title}</a>' if project.get("details") else title
     tags = "".join(f'<li>{e(tag)}</li>' for tag in project["tags"])
+    anchor = f'<span class="work-anchor" id="{e(category_anchor)}" aria-hidden="true"></span>' if category_anchor else ""
     return f'''<article class="research-entry" id="{project["id"]}" data-areas="{' '.join(project["areas"])}" data-type="{project["type"]}">
-    <div>{media}<p class="caption">{e(asset["caption"]) if asset else ""}</p></div>
-    <div class="entry-copy">{statuses(project)}<h4>{title}</h4>{authors(project)}
+    {anchor}<div>{media}<p class="caption">{e(asset["caption"]) if asset else ""}</p></div>
+    <div class="entry-copy">{statuses(project)}<h3>{title}</h3>{authors(project)}
         {f'<p class="advisors">{e(project["advisors"])}</p>' if project.get("advisors") else ""}
         <p>{e(project["summary"])}</p>{metrics(project)}<ul class="tags" aria-label="Topics">{tags}</ul>{links(project)}
     </div></article>'''
 
-def work_group(kind, anchor, heading):
-    entries = "\n".join(entry(project) for project in WORK if project["type"] == kind)
-    return f'''<section id="{anchor}" class="research-group" aria-labelledby="{anchor}-title">
-        <h3 id="{anchor}-title" class="group-title">{e(heading)}</h3>
-        <div class="entries">{entries}</div>
-    </section>'''
+def ordered_work():
+    anchors = {kind: anchor for kind, anchor, _, _ in GROUPS}
+    entries = "\n".join(entry(project, anchors.pop(project["type"], "")) for project in WORK)
+    return f'<div class="research-group"><div class="entries">{entries}</div></div>'
 
 def news_list(items):
     rows = []
@@ -195,7 +194,7 @@ def recent_news():
 def home():
     area_buttons = "".join(f'<button type="button" data-area="{key}" aria-pressed="{str(key == "all").lower()}">{e(label)}</button>' for key, label in AREAS)
     types = '<option value="all">All work</option>' + "".join(f'<option value="{key}">{e(label)}</option>' for key, _, _, label in GROUPS)
-    groups = "\n".join(work_group(key, anchor, heading) for key, anchor, heading, _ in GROUPS)
+    groups = ordered_work()
     return layout("Aman Sunesh | Robotics Research", f'''<main id="main" class="wrap">
         <section class="hero" aria-labelledby="name">
             <div class="intro">
@@ -251,6 +250,38 @@ def home():
         <section id="contact" class="contact"><h2>Contact</h2><p>For research and collaboration, email <a href="mailto:as18181@nyu.edu">as18181@nyu.edu</a>.</p></section>
     </main>''')
 
+def wzdrive_results_table(caption, columns, rows, wide=False):
+    heads = "".join(f'<th scope="col">{e(value)}</th>' for value in columns)
+    body = "".join(f'<tr><th scope="row">{e(row[0])}</th>{"".join(f"<td>{e(value)}</td>" for value in row[1:])}</tr>' for row in rows)
+    table_class = "results-table results-table-wide" if wide else "results-table"
+    return f'''<h3 class="results-label">{e(caption)}</h3><div class="results-scroll" role="region" aria-label="{e(caption)}" tabindex="0">
+        <table class="{table_class}" aria-label="{e(caption)}"><thead><tr>{heads}</tr></thead><tbody>{body}</tbody></table>
+    </div>'''
+
+def wzdrive_results():
+    single = wzdrive_results_table("Single trajectory · Rule-based and time-series baselines",
+        ("Model", "Inputs", "ADE (m)", "FDE (m)"), (("Stay", "Ego", "21.635", "42.053"),
+        ("Constant velocity", "Ego", "7.237", "16.896"), ("LSTM", "Ego, controls, WZ", "2.988", "7.513"),
+        ("Transformer", "Ego, controls, WZ", "2.876", "7.284"), ("GRU", "Ego, controls, WZ, lane", "2.860", "7.320")))
+    multi = wzdrive_results_table("Six trajectories · With and without work-zone context",
+        ("Model", "minADE₆ without WZ", "minFDE₆ without WZ", "minADE₆ with WZ", "minFDE₆ with WZ"), (
+        ("PGP", "1.286", "2.749", "1.260", "2.742"), ("MTR", "1.317", "2.660", "1.299", "2.567"),
+        ("Forecast-MAE", "1.373", "2.650", "1.264", "2.475"), ("LAFormer", "1.204", "2.662", "1.179", "2.550"),
+        ("DeMo", "1.514", "2.436", "1.281", "2.462"), ("RouteFormer", "2.106", "4.023", "2.050", "3.847"),
+        ("MM-GRU", "1.234", "2.682", "1.124", "2.242"), ("WZDrive", "—", "—", "1.094 ± 0.022", "2.115 ± 0.082")), wide=True)
+    return f'''<section class="research-block" id="dataset" aria-labelledby="dataset-title">
+        <h2 id="dataset-title">Dataset at a glance</h2>
+        <p>Drivers operated a human-in-the-loop simulator across six scenario conditions and three work-zone configurations.</p>
+        {metrics({"metrics": [("33", "drivers"), ("1,183", "unique trajectories"), ("≈3.7 h", "trajectory coverage"), ("nuScenes-style", "scene and agent organization")]})}
+        <p>Collected on the <a href="https://shuo9898-zs.github.io/duoroad/">DuoRoad</a> simulator.</p>
+    </section>
+    <section class="research-block" id="results" aria-labelledby="forecasting-results-title">
+        <h2 id="forecasting-results-title">Forecasting results</h2>
+        <p>The benchmark uses two seconds of observation to predict five seconds at 5 Hz. All errors are in meters, with lower values indicating better predictions.</p>
+        {single}{multi}
+        <p>WZ denotes work-zone context, including temporary geometry and static worker positions. WZDrive values are mean ± standard deviation across three seeds. The <a href="https://shuo9898-zs.github.io/wzdrive/#results">project results</a> document the protocols and reference baselines.</p>
+    </section>'''
+
 def project_page(project):
     assets = MEDIA.get(project["id"], [])
     primary = preview(assets[0], "../") if assets else ""
@@ -258,12 +289,20 @@ def project_page(project):
     extras = "".join(f'<figure>{preview(asset, "../", autoload=False)}<figcaption class="caption">{e(asset["caption"])}</figcaption></figure>'
                      for asset in assets[1:])
     details = "".join(f'<section><h2>{e(title)}</h2><p>{e(body)}</p></section>' for title, body in project["details"])
+    demonstration = f'<figure class="primary-demo">{primary}{caption}</figure>'
+    figures = metrics(project)
+    if project["id"] == "wzdrive":
+        demonstration = f'''<section class="research-block" id="demo" aria-labelledby="demo-title">
+            <h2 id="demo-title">Demo</h2>{demonstration}
+            <p><a href="https://shuo9898-zs.github.io/wzdrive/#demo">Watch the full 82-second demo</a></p>
+        </section>'''
+        figures = wzdrive_results()
     return layout(project["name"] + " | Aman Sunesh", f'''<main id="main" class="wrap project-page">
         <a class="back" href="../index.html#{project["id"]}">Back to research</a>
         <div class="project-intro">{statuses(project)}<h1>{work_title(project)}</h1>{authors(project)}
         {f'<p class="advisors">{e(project["advisors"])}</p>' if project.get("advisors") else ""}
         <p class="bio">{e(project["summary"])}</p>{links(project, include_local=False)}</div>
-        <figure class="primary-demo">{primary}{caption}</figure>{metrics(project)}
+        {demonstration}{figures}
         <div class="project-details">{details}</div>
         {f'<section class="supplement"><h2>Related demonstrations and figures</h2><div class="gallery-grid">{extras}</div></section>' if extras else ""}
     </main>''', f'projects/{project["id"]}.html', project["summary"], "../")

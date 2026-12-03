@@ -90,13 +90,13 @@ button { cursor: pointer; }
 .kind::after { content: ""; position: absolute; inset-inline-end: .75rem; top: calc(50% - .23rem); width: .4rem; height: .4rem; border: solid currentColor; border-width: 0 1px 1px 0; transform: rotate(45deg); pointer-events: none; }
 .result-count { color: var(--muted); font-size: .86rem; margin: .72rem 0; }
 .research-group { padding-top: 1.25rem; border-top: 1px solid var(--line); }
-.research-group:not([hidden]) ~ .research-group { margin-top: 2.8rem; }
-.group-title { font-family: var(--serif); font-size: clamp(1.72rem, 3vw, 2.6rem); font-weight: 500; letter-spacing: -.04em; }
+.work-anchor { position: absolute; inset-block-start: 0; }
+.research-entry:has(.work-anchor) { position: relative; }
 .research-entry { display: grid; grid-template-columns: minmax(0, 38%) minmax(0, 1fr); gap: clamp(1.2rem, 4vw, 3.7rem); align-items: start; padding: clamp(1.5rem, 4.15vw, 3.2rem) 0; border-bottom: 1px solid var(--line); }
 .research-entry:first-child { padding-top: 1.5rem; }
 .research-entry:last-child { border-bottom: 0; padding-bottom: .5rem; }
-.entry-copy h4 a { color: inherit; text-decoration: none; }
-.entry-copy h4 a:hover { color: var(--accent); text-decoration: underline; }
+.entry-copy h3 a { color: inherit; text-decoration: none; }
+.entry-copy h3 a:hover { color: var(--accent); text-decoration: underline; }
 .status { margin: 0 0 .45rem; font-weight: 650; font-size: .875rem; display: grid; gap: .22rem; color: var(--muted); }
 .status.publication { color: var(--accent); }
 .status span + span { color: var(--muted); }
@@ -143,6 +143,17 @@ dd { margin: .16rem 0 .9rem; }
 .supplement h2 { font-size: clamp(1.8rem, 3vw, 2.7rem); }
 .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1.2rem; margin-top: .7rem; }
 .gallery-grid figure { margin: 0; }
+.research-block { border-top: 1px solid var(--line); padding-top: 1.2rem; margin-top: 2rem; }
+.research-block h2 { font-size: clamp(1.65rem, 3vw, 2.4rem); }
+.research-block .primary-demo { margin-top: 1rem; }
+.results-scroll { overflow-x: auto; margin-top: .35rem; padding-bottom: .3rem; }
+.results-label { font: 650 1rem/1.4 var(--sans); letter-spacing: normal; margin-top: 1.25rem; }
+.results-table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+.results-table-wide { min-width: 37rem; }
+.results-table :is(td, th) { border-bottom: 1px solid var(--line); padding: .45rem .65rem; text-align: left; }
+.results-table td:nth-last-child(-n+2), .results-table thead th:nth-last-child(-n+2), .results-table-wide :is(td, th):not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
+.results-table tbody th { font-weight: 600; }
+.results-table-wide th:first-child { position: sticky; inset-inline-start: 0; background: var(--paper); white-space: nowrap; }
 dialog { max-width: min(65rem, calc(100% - 1.6rem)); width: 100%; border: 1px solid var(--line); border-radius: .6rem; background: var(--paper); color: var(--body); padding: 1rem; }
 dialog::backdrop { background: #0a1510cb; }
 .viewer-head { display: flex; align-items: center; justify-content: space-between; gap: .6rem; margin-bottom: .65rem; }
