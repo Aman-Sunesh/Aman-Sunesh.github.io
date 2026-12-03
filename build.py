@@ -23,7 +23,9 @@ GROUPS = [
     ("ongoing", "ongoing-research", "Ongoing Research", "Ongoing research"),
     ("engineering", "projects", "Selected Engineering and Software Projects", "Engineering and software projects"),
 ]
-DESCRIPTION = "Aman Sunesh’s research on robotic perception, spatial representations, localization, navigation, and reliable autonomy at NYU Abu Dhabi."
+DESCRIPTION = "Aman Sunesh, undergraduate robotics researcher at NYU Abu Dhabi. Research on robotic perception, spatial representations, localization, navigation, and reliable autonomy."
+# Update only when the homepage content or its metadata changes significantly.
+HOME_LAST_MODIFIED = "2026-12-03"
 RECENT_NEWS_COUNT = 6
 
 def e(value):
@@ -56,6 +58,10 @@ def layout(title, body, path="", description=DESCRIPTION, prefix=""):
     <meta property="og:image:height" content="664">
     <meta property="og:image:alt" content="Portrait of Aman Sunesh">
     <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="{e(title)}">
+    <meta name="twitter:description" content="{e(description)}">
+    <meta name="twitter:image" content="{SOCIAL_IMAGE}">
+    <meta name="twitter:image:alt" content="Portrait of Aman Sunesh">
     <link rel="icon" href="{prefix}images/favicon.ico">
     <script>
         try {{
@@ -72,13 +78,13 @@ def layout(title, body, path="", description=DESCRIPTION, prefix=""):
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-header">
         <div class="wrap site-bar">
-            <a class="brand" href="{prefix}index.html">Aman Sunesh</a>
+            <a class="brand" href="/">Aman Sunesh</a>
             <nav aria-label="Primary">
-                <a href="{prefix}index.html#research">Research</a>
-                <a href="{prefix}index.html?type=publication#publications">Publications</a>
-                <a href="{prefix}index.html?type=engineering#projects">Projects</a>
-                <a href="{prefix}index.html#about">About</a>
-                <a href="{prefix}index.html#contact">Contact</a>
+                <a href="/#research">Research</a>
+                <a href="/?type=publication#publications">Publications</a>
+                <a href="/?type=engineering#projects">Projects</a>
+                <a href="/#about">About</a>
+                <a href="/#contact">Contact</a>
             </nav>
             <button class="theme-toggle js-control" type="button" id="theme-toggle">Light mode</button>
         </div>
@@ -195,7 +201,7 @@ def home():
     area_buttons = "".join(f'<button type="button" data-area="{key}" aria-pressed="{str(key == "all").lower()}">{e(label)}</button>' for key, label in AREAS)
     types = '<option value="all">All work</option>' + "".join(f'<option value="{key}">{e(label)}</option>' for key, _, _, label in GROUPS)
     groups = ordered_work()
-    return layout("Aman Sunesh | Robotics Research", f'''<main id="main" class="wrap">
+    return layout("Aman Sunesh | Robotics Research at NYU Abu Dhabi", f'''<main id="main" class="wrap">
         <section class="hero" aria-labelledby="name">
             <div class="intro">
                 <div class="hero-identity">
@@ -320,7 +326,7 @@ def project_page(project):
         </section>'''
         figures = wzdrive_results()
     return layout(project["name"] + " | Aman Sunesh", f'''<main id="main" class="wrap project-page">
-        <a class="back" href="../index.html#{project["id"]}">Back to research</a>
+        <a class="back" href="/#{project["id"]}">Back to research</a>
         <div class="project-intro">{statuses(project)}<h1>{work_title(project)}</h1>{authors(project)}
         {f'<p class="advisors">{e(project["advisors"])}</p>' if project.get("advisors") else ""}
         <p class="bio">{e(project["summary"])}</p>{links(project, include_local=False)}</div>
@@ -366,7 +372,9 @@ def build():
 
     write(output / "index.html", home())
     sitemap = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
-    ET.SubElement(ET.SubElement(sitemap, "url"), "loc").text = SITE + "/"
+    homepage = ET.SubElement(sitemap, "url")
+    ET.SubElement(homepage, "loc").text = SITE + "/"
+    ET.SubElement(homepage, "lastmod").text = date.fromisoformat(HOME_LAST_MODIFIED).isoformat()
     for project in WORK:
         if project.get("details"):
             path = f'projects/{project["id"]}.html'
